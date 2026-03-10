@@ -1,0 +1,60 @@
+<button onclick="generate()">Санамсаргүй тоо</button>
+
+<br><br>
+
+<h2 id="show"></h2>
+
+<input type="text" id="input">
+
+<button onclick="check()">Шалгах</button>
+
+<br><br>
+
+<button onclick="add(0)">0</button>
+<button onclick="add(1)">1</button>
+<button onclick="add(2)">2</button>
+<button onclick="add(3)">3</button>
+<button onclick="add(4)">4</button>
+<button onclick="add(5)">5</button>
+<button onclick="add(6)">6</button>
+<button onclick="add(7)">7</button>
+<button onclick="add(8)">8</button>
+<button onclick="add(9)">9</button>
+
+<p id="result"></p>
+
+<script>
+
+let randomNumber = 0;
+
+function generate() {
+
+    randomNumber = Math.floor(Math.random() * (2000 - 1000 + 1)) + 1000;
+
+    document.getElementById("show").innerText = randomNumber;
+
+    setTimeout(function(){
+        document.getElementById("show").innerText = "";
+    },500);
+
+    document.getElementById("input").value="";
+}
+
+function add(num){
+    document.getElementById("input").value += num;
+}
+
+function check(){
+
+    let user = document.getElementById("input").value;
+
+    if(user == randomNumber){
+        document.getElementById("result").innerText = "Зөв!";
+    }
+    else{
+        document.getElementById("result").innerText = "Буруу!";
+    }
+
+}
+
+</script>
